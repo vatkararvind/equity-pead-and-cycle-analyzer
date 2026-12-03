@@ -42,3 +42,7 @@ Then just ask: *"analyse HFCL"*, *"PEAD check on Kwality Pharma's Q2"*, *"why di
 ## Data sources
 
 Screener.in, NSE India (Integrated Filing – Financials), BSE India, and company investor presentations. This project is not affiliated with any of them. Respect each site's terms of use.
+
+## License
+
+MIT (see [LICENSE](LICENSE)). The research output is not investment advice.
