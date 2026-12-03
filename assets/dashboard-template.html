@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equity PEAD &amp; Cycle Brief</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--mute:#5d6672;--line:#e3e6ea;--pk:#15803d;--pk-bg:#e8f6ed;--tr:#c2261d;--tr-bg:#fdecea;--acc:#1d4ed8;--amber:#b45309;--amber-bg:#fef3e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#171b21;--ink:#e8ebef;--mute:#98a2ae;--line:#2a3039;--pk:#4ade80;--pk-bg:#12301e;--tr:#f87171;--tr-bg:#3a1715;--acc:#7aa2ff;--amber:#fbbf24;--amber-bg:#3a2a0c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:18px}
+h1{font-size:26px;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.kpi .v{font-size:21px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--mute)}
+.up{color:var(--pk)}.dn{color:var(--tr)}
+.badge{display:flex;align-items:center;gap:12px}
+.ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+#chart{width:100%;height:360px;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.evc{border:1px solid var(--line);border-left:4px solid;border-radius:8px;padding:10px 12px;cursor:pointer;transition:box-shadow .15s}
+.evc.peak{border-left-color:var(--pk)}.evc.trough{border-left-color:var(--tr)}
+.evc.sel{box-shadow:0 0 0 2px var(--acc)}
+.evc .h{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.evc .c{font-size:12.5px;color:var(--mute);margin-top:4px}
+.evc .m{font-size:11px;margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);max-width:280px;display:none;z-index:5}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+thead th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+.tscroll{overflow-x:auto}
+td.latest,th.latest{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.pill{display:inline-block;min-width:52px;padding:1px 6px;border-radius:5px;font-weight:600}
+.pill.g{background:var(--pk-bg);color:var(--pk)}.pill.r{background:var(--tr-bg);color:var(--tr)}.pill.n{color:var(--mute)}
+.pillar{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pillar:last-child{border-bottom:0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.pillar .why{grid-column:1/-1;font-size:12.5px;color:var(--mute);margin-top:-2px}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+ul.clean li:last-child{border-bottom:0}
+.k{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:4px;margin-right:6px}
+.k.risk{background:var(--tr-bg);color:var(--tr)}.k.cat{background:var(--pk-bg);color:var(--pk)}.k.watch{background:var(--amber-bg);color:var(--amber)}
+.verify{border:2px dashed var(--amber);background:var(--amber-bg)}
+.verify label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--amber) 25%,transparent);font-size:13px;cursor:pointer}
+.verify label:last-of-type{border-bottom:0}
+.verify .w{color:var(--mute);font-size:12px}
+.alert{border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent)}
+footer{font-size:12px;color:var(--mute);margin-top:22px;line-height:1.6}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="tip" id="tip"></div>
+
+<!-- ============ DATA BLOCK: the skill replaces ONLY this object ============ -->
+<script id="data" type="application/json">
+{
+  "meta": {
+    "company": "HFCL Ltd",
+    "symbol": "NSE: HFCL · BSE: 500183",
+    "sector": "Telecom equipment · Optical fibre & cable · Defence electronics",
+    "asOf": "27 Nov 2026",
+    "basis": "Consolidated, ₹ crore",
+    "price": 172.48,
+    "mcapCr": 26524,
+    "pe": 30.6,
+    "high52": 282,
+    "low52": 59.8,
+    "version": "v1",
+    "sources": ["Screener.in consolidated financials & price history (fetched 27 Nov 2026)", "NSE Integrated Filing – Financials feed", "Company Q2 FY27 investor presentation & press coverage (Oct–Nov 2026)"]
+  },
+  "quarters": [
+    {"q":"Sep 2024","sales":1094,"op":158,"opm":14.4,"pat":73,"eps":0.51},
+    {"q":"Dec 2024","sales":1012,"op":152,"opm":15.0,"pat":73,"eps":0.51},
+    {"q":"Mar 2025","sales":801,"op":-37,"opm":-4.6,"pat":-83,"eps":-0.56},
+    {"q":"Jun 2025","sales":871,"op":28,"opm":3.3,"pat":-29,"eps":-0.22},
+    {"q":"Sep 2025","sales":1043,"op":190,"opm":18.2,"pat":72,"eps":0.47},
+    {"q":"Dec 2025","sales":1211,"op":228,"opm":18.8,"pat":102,"eps":0.64},
+    {"q":"Mar 2026","sales":1824,"op":314,"opm":17.2,"pat":184,"eps":1.17},
+    {"q":"Jun 2026","sales":1915,"op":414,"opm":21.6,"pat":246,"eps":1.49},
+    {"q":"Sep 2026","sales":2542,"op":630,"opm":24.8,"pat":394,"eps":2.37}
+  ],
+  "cashflow": {
+    "rows": [
+      {"fy":"FY23","cfo":235,"ebitda":619},
+      {"fy":"FY24","cfo":-45,"ebitda":582},
+      {"fy":"FY25","cfo":396,"ebitda":449},
+      {"fy":"FY26","cfo":-378,"ebitda":764}
+    ],
+    "note": "Quarterly CFO is not published; H1 FY27 cash-flow statement (in the Sep-2026 half-year filing) must be read before trusting the profit surge. Debtor days ~163."
+  },
+  "score": {
+    "total": 40,
+    "pillars": [
+      {"name":"Revenue acceleration","score":10,"why":"Sales +144% YoY and +33% QoQ; YoY growth accelerated for a 4th straight quarter (+20% → +128% → +120% → +144%)."},
+      {"name":"Margin trajectory","score":10,"why":"OPM 24.8% vs 18.2% a year ago (+660 bps) and 21.6% last quarter (+320 bps). Highest in the 10-year series."},
+      {"name":"Profit growth & quality","score":9,"why":"PAT ₹394 cr, +448% YoY, +60% QoQ. Other income only ₹27 cr of ₹539 cr PBT; tax rate normal (27%). −1 for the low Q2 FY26 base."},
+      {"name":"Cash-flow backing","score":2,"why":"FY26 CFO −₹378 cr against EBITDA ₹764 cr (CFO/EBITDA −44%); FCF −₹723 cr; receivables ~163 days. Growth is being funded by debt/working capital until H1 CFO proves otherwise."},
+      {"name":"Guidance & visibility","score":9,"why":"Management guides ≥80% FY27 revenue growth; order book ₹28,911 cr (≈3.9× TTM sales) grew QoQ despite ~₹2,500 cr executed; defence revenue target ~₹500 cr."}
+    ],
+    "flagNote": "High-priority PEAD candidate on earnings strength, with a red flag on cash conversion."
+  },
+  "reaction": {
+    "resultDate": "19 Oct 2026",
+    "priceAtResult": 268.81,
+    "current": 172.48,
+    "note": "Negative drift after a blow-out quarter: the stock fell ~36% from the post-result level as AI/data-centre-linked small caps sold off and a broker downgrade landed on 2 Nov. Earnings and price have decoupled, so this is a sentiment de-rating, not a missed number."
+  },
+  "price": [
+    ["2016-12",12.3,12.9,12.6],["2017-01",12.9,14.4,14.4],["2017-02",13.3,14.5,13.8],["2017-03",12.8,13.4,12.8],["2017-04",13.8,16.0,15.4],["2017-05",13.6,14.9,13.6],["2017-06",11.9,13.3,11.9],["2017-07",14.3,18.8,18.8],["2017-08",15.4,17.3,17.3],["2017-09",20.4,32.7,24.1],["2017-10",26.0,29.0,29.0],["2017-11",26.8,30.6,27.7],["2017-12",27.9,31.4,28.6],["2018-01",30.8,34.4,30.8],["2018-02",26.6,30.7,28.2],["2018-03",25.4,29.7,25.9],["2018-04",26.7,27.8,26.7],["2018-05",25.8,28.1,25.8],["2018-06",24.9,33.3,28.9],["2018-07",25.1,29.2,25.5],["2018-08",24.5,25.7,25.7],["2018-09",19.8,24.9,19.8],["2018-10",18.9,21.3,19.5],["2018-11",18.1,21.3,18.1],["2018-12",17.6,21.1,21.1],["2019-01",21.1,24.7,21.9],["2019-02",21.6,22.6,21.9],["2019-03",21.8,23.1,22.6],["2019-04",22.1,23.9,22.3],["2019-05",20.3,22.6,21.1],["2019-06",19.5,21.3,19.5],["2019-07",19.4,21.6,19.4],["2019-08",18.8,19.0,18.8],["2019-09",18.8,19.6,18.8],["2019-10",17.1,18.8,17.2],["2019-11",17.0,17.8,17.1],["2019-12",17.1,17.9,17.6],["2020-01",17.1,17.8,17.1],["2020-02",14.6,17.0,14.6],["2020-03",9.1,11.6,9.1],["2020-04",8.8,11.7,10.8],["2020-05",8.8,10.3,9.5],["2020-06",12.2,15.3,15.3],["2020-07",12.4,15.3,12.5],["2020-08",14.3,17.3,16.6],["2020-09",14.6,16.4,14.8],["2020-10",15.8,17.3,17.3],["2020-11",16.9,18.4,18.4],["2020-12",21.3,25.4,25.4],["2021-01",25.9,31.9,28.9],["2021-02",26.9,29.3,29.1],["2021-03",25.6,29.0,25.6],["2021-04",25.4,27.8,27.8],["2021-05",35.1,49.1,45.4],["2021-06",46.3,64.7,64.7],["2021-07",72.6,89.0,75.0],["2021-08",57.9,71.8,68.4],["2021-09",68.8,75.3,71.1],["2021-10",71.3,79.0,71.3],["2021-11",72.8,76.0,72.8],["2021-12",71.2,86.8,78.8],["2022-01",81.2,91.8,81.2],["2022-02",69.9,82.3,69.9],["2022-03",70.0,75.0,71.6],["2022-04",74.2,81.0,74.2],["2022-05",62.0,67.9,62.0],["2022-06",56.2,64.5,56.2],["2022-07",55.2,68.4,66.5],["2022-08",68.0,75.0,71.7],["2022-09",72.8,79.0,72.8],["2022-10",75.8,79.4,77.0],["2022-11",78.3,82.8,80.3],["2022-12",66.4,85.0,73.7],["2023-01",68.0,73.7,68.0],["2023-02",64.9,69.4,64.9],["2023-03",60.8,67.5,61.0],["2023-04",62.0,64.8,64.8],["2023-05",63.4,66.6,63.4],["2023-06",64.7,70.2,65.0],["2023-07",63.8,66.7,63.8],["2023-08",65.5,71.5,71.5],["2023-09",72.3,77.2,77.2],["2023-10",64.6,75.3,64.6],["2023-11",66.0,68.8,66.8],["2023-12",66.8,84.2,84.2],["2024-01",87.7,105.8,105.8],["2024-02",96.8,112.3,112.3],["2024-03",90.1,108.5,91.8],["2024-04",91.8,99.0,95.8],["2024-05",93.7,103.8,103.8],["2024-06",97.5,121.5,113.2],["2024-07",115.5,130.4,123.3],["2024-08",131.7,150.0,149.6],["2024-09",150.7,161.8,151.0],["2024-10",113.3,139.8,113.3],["2024-11",121.9,129.1,129.1],["2024-12",113.0,132.3,113.0],["2025-01",99.2,114.4,99.2],["2025-02",79.2,106.1,79.2],["2025-03",77.5,83.9,79.1],["2025-04",76.0,83.3,81.2],["2025-05",74.1,88.4,87.6],["2025-06",81.7,91.4,87.0],["2025-07",75.9,84.6,75.9],["2025-08",70.2,73.6,70.2],["2025-09",69.8,76.4,72.1],["2025-10",73.5,77.7,73.5],["2025-11",70.2,75.9,70.2],["2025-12",61.5,69.0,61.5],["2026-01",61.1,68.0,61.1],["2026-02",65.8,71.3,68.5],["2026-03",69.6,72.0,70.8],["2026-04",71.7,116.0,116.0],["2026-05",141.2,179.9,179.9],["2026-06",171.9,215.0,215.0],["2026-07",193.9,217.3,193.9],["2026-08",208.0,251.5,251.5],["2026-09",211.3,233.7,211.3],["2026-10",231.3,260.4,231.3],["2026-11",172.5,216.5,172.5]
+  ],
+  "priceNote": "Monthly low/high/close built from Screener's sampled price series (~1 point per week), so intramonth extremes can be understated. The ₹282 52-week high does not show in the monthly band.",
+  "events": [
+    {"type":"peak","period":"2018-01","price":34.4,"move":"+180% from Dec-2016","title":"Jio-era fibre build-out top","category":"Order wins / sector capex","cause":"Telecom capex boom led by Reliance Jio's network and FTTH roll-out drove OFC and turnkey network orders; FY18 sales +51% and FY19 +47%. The stock peaked before revenue did.","confidence":"Medium"},
+    {"type":"trough","period":"2020-05","price":8.8,"move":"−74% from peak","title":"AGR shock + COVID crash","category":"Regulatory + macro","cause":"Oct-2019 Supreme Court AGR ruling put telecom operators' (customers') balance sheets under stress, FY20 sales fell 19%, then the March-2020 COVID crash.","confidence":"Medium"},
+    {"type":"peak","period":"2022-01","price":91.8,"move":"+943% from trough","title":"5G / PLI re-rating","category":"Policy + sector narrative","cause":"Telecom PLI scheme (Feb-2021), the 5G and BharatNet pipeline and the defence-electronics pivot, plus the 2021 small-cap bull market. FY22 OPM reached a then-record 14%, but sales grew only 7%, so most of the move was multiple expansion.","confidence":"Medium"},
+    {"type":"trough","period":"2022-07","price":55.2,"move":"−40% from peak","title":"Rate-hike de-rating","category":"Macro / valuation","cause":"Global rate hikes de-rated small caps. Sales were flat (FY23 +0%) ahead of the Aug-2022 5G auction, so earnings could not support the 2021 multiple. The stock retested ~₹61 in Mar-2023.","confidence":"Medium"},
+    {"type":"peak","period":"2024-09","price":161.8,"move":"+193% from trough","title":"Defence / BharatNet theme top","category":"Sector theme","cause":"The 2024 defence and PSU-capex theme rally plus anticipation of BharatNet Phase-III orders. Reported sales were falling (FY24 −6%), so the top came on narrative, not earnings.","confidence":"Medium"},
+    {"type":"trough","period":"2026-01","price":61.1,"move":"−62% from peak","title":"Loss quarters + fibre price war","category":"Earnings miss / margin compression","cause":"Q4 FY25 (OPM −4.6%, PAT −₹83 cr) and Q1 FY26 were loss-making; FY25 sales −9%. Weak global OFC pricing and Chinese supply pressured margins. The price bottomed about 2 quarters after the earnings did.","confidence":"High"},
+    {"type":"peak","period":"2026-10","price":268.8,"move":"+340% from trough","title":"AI-fibre upcycle + record quarters","category":"Earnings surprise + order wins","cause":"HTL's ₹1,366 cr OFC order (Apr-2026), a strong Q4 FY26, the order book doubling, and the AI/data-centre fibre-demand theme. Peaked around the 19-Oct Q2 FY27 result (52-wk high ₹282).","confidence":"High"},
+    {"type":"trough","period":"2026-11","price":172.5,"move":"−36% (open)","title":"AI small-cap unwind (in progress)","category":"Sentiment / sector rotation","cause":"Profit-taking in AI and data-centre-linked Indian small caps plus a broker downgrade (2 Nov). This happened despite record earnings and is not yet a confirmed trough.","confidence":"Medium"}
+  ],
+  "rhymes": [
+    "Theme-led tops (Jan-2022, Sep-2024) were followed by 35–60% drawdowns once the narrative outran reported sales. The Oct-2026 top differs because sales have actually doubled, so the de-rating is cutting into delivered earnings rather than hope.",
+    "Earnings troughs lead price troughs: margins bottomed in Q4 FY25 and the stock bottomed in Jan-2026, about two quarters later. Watch whether margins stay above 20% through FY27. A margin roll-over would be the cycle signal, not the price.",
+    "Working-capital stress recurs in up-cycles (FY24 CFO −₹45 cr, FY26 −₹378 cr). In the 2018 cycle, receivable build-up preceded the 2019–20 collapse once telecom customers came under stress."
+  ],
+  "watchlist": [
+    {"kind":"risk","text":"Cash conversion: H1 FY27 CFO and receivable days. A third straight year of negative CFO would undercut the earnings quality score."},
+    {"kind":"risk","text":"AI/data-centre sentiment. The stock now trades with the global AI-capex trade (hyperscaler capex guidance, US fibre/optics peers)."},
+    {"kind":"risk","text":"Customer concentration and OFC pricing (Chinese supply, anti-dumping status in India/EU/US)."},
+    {"kind":"catalyst","text":"Order-book conversion: the ₹28,911 cr book must turn into ≥80% FY27 growth. Q3 FY27 result (expected late Jan / Feb 2027)."},
+    {"kind":"catalyst","text":"Defence revenue ramp toward the ~₹500 cr FY27 target; export OFC orders (e.g. ₹834 cr OFC orders announced 12 Nov 2026)."},
+    {"kind":"watch","text":"Promoter holding has fallen 9.55 pts over 3 years. Check the shareholding pattern and pledge data each quarter."}
+  ],
+  "verification": [
+    {"item":"Q2 FY27 consolidated Revenue from operations = ₹2,541.79 cr","where":"Statement of consolidated financial results, line 1(a)"},
+    {"item":"Q2 FY27 consolidated PAT = ₹394.22 cr; Q2 FY26 = ₹71.92 cr","where":"Same statement, 'Net profit for the period'"},
+    {"item":"Other income (₹27 cr) and any exceptional items","where":"Line 'Other income' and 'Exceptional items'"},
+    {"item":"EBITDA ₹658 cr / 25.9% (company-defined) vs Screener OP ₹630 cr","where":"Investor presentation reconciliation"},
+    {"item":"H1 FY27 Net cash from operating activities","where":"Consolidated cash-flow statement (half-year filing)"},
+    {"item":"Trade receivables and contract assets at 30-Sep-2026 vs 31-Mar-2026","where":"Statement of assets & liabilities"},
+    {"item":"Order book ₹28,911 cr and its segment split (sources conflict on the split)","where":"Investor presentation / press release"},
+    {"item":"Auditor's limited-review report: any qualification or emphasis of matter","where":"Last pages of the results PDF"}
+  ]
+}
+</script>
+<!-- ======================================================================== -->
+
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const fmt=(n,d=0)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=(a,b)=>(b==null||b===0||a==null)?null:((a-b)/Math.abs(b))*100;
+const sgn=(v,d=0,s='%')=>v==null?'—':(v>0?'+':'')+fmt(v,d)+s;
+const cls=v=>v==null?'n':v>0?'g':'r';
+const Q=D.quarters, L=Q.length-1, cur=Q[L], prev=Q[L-1], yago=Q[L-4];
+const css=getComputedStyle(document.documentElement);
+const col=k=>css.getPropertyValue(k).trim();
+
+function scoreTier(s){return s>=30?{t:'High-priority PEAD candidate',c:'var(--pk)',b:'var(--pk-bg)'}:s>=20?{t:'Watch-list',c:'var(--amber)',b:'var(--amber-bg)'}:{t:'Low priority',c:'var(--tr)',b:'var(--tr-bg)'}}
+const total=D.score.pillars.reduce((a,p)=>a+p.score,0);
+const tier=scoreTier(total);
+
+const app=document.getElementById('app');
+app.append($(`<header><div><div class="sub">${D.meta.symbol} · ${D.meta.sector}</div><h1>${D.meta.company}: PEAD &amp; Cycle Brief</h1>
+<div class="sub" style="margin-top:4px"><span class="tag">As of ${D.meta.asOf}</span><span class="tag">${D.meta.basis}</span><span class="tag">${D.meta.version}</span><span class="tag">Research screen, not a recommendation</span></div></div></header>`));
+
+// KPI strip
+const yoyS=pct(cur.sales,yago.sales), qoqS=pct(cur.sales,prev.sales), yoyP=pct(cur.pat,yago.pat), qoqP=pct(cur.pat,prev.pat);
+const opmY=(cur.opm-yago.opm)*100, opmQ=(cur.opm-prev.opm)*100;
+const drift=pct(D.reaction.current,D.reaction.priceAtResult);
+const k=(l,v,d)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+const up=v=>`<span class="${v>=0?'up':'dn'}">${sgn(v,0)}</span>`;
+app.append($(`<div class="kpis">
+${k('Price · Mkt cap',`₹${fmt(D.meta.price,2)}`,`₹${fmt(D.meta.mcapCr)} cr · P/E ${fmt(D.meta.pe,1)}`)}
+${k('52-wk range',`₹${fmt(D.meta.low52,1)}–${fmt(D.meta.high52)}`,`${sgn(pct(D.meta.price,D.meta.high52),0)} from high`)}
+${k(`Revenue ${cur.q}`,`₹${fmt(cur.sales)} cr`,`YoY ${up(yoyS)} · QoQ ${up(qoqS)}`)}
+${k('Operating margin',`${fmt(cur.opm,1)}%`,`YoY ${up(opmY).replace('%',' bps')} · QoQ ${up(opmQ).replace('%',' bps')}`)}
+${k('Net profit (PAT)',`₹${fmt(cur.pat)} cr`,`YoY ${up(yoyP)} · QoQ ${up(qoqP)}`)}
+${k('Post-result drift',`<span class="${drift>=0?'up':'dn'}">${sgn(drift,1)}</span>`,`since ${D.reaction.resultDate} (₹${fmt(D.reaction.priceAtResult,1)})`)}
+<div class="kpi badge"><div class="ring" style="background:${tier.b};color:${tier.c};border:3px solid ${tier.c}">${total}</div><div><div class="l">PEAD Score /50</div><div style="font-weight:650;color:${tier.c};font-size:13px;margin-top:2px">${tier.t}</div></div></div>
+</div>`));
+
+if(D.reaction.note) app.append($(`<div class="alert"><b>Price vs. earnings:</b> ${D.reaction.note}</div>`));
+
+// Chart
+const chartCard=$(`<div class="card"><h2>Price cycle: peaks &amp; troughs with catalysts</h2><svg id="chart" role="img" aria-label="Monthly price chart with peak and trough markers"></svg>
+<div class="legend"><span><span class="dot" style="background:var(--pk)"></span>Peak</span><span><span class="dot" style="background:var(--tr)"></span>Trough</span><span><span class="dot" style="background:var(--line);border-radius:2px"></span>Monthly high–low band</span><span>Log scale · hover a marker or click a card</span></div>
+<div class="ev" id="ev"></div><div class="sub" style="margin-top:10px">${D.priceNote||''}</div></div>`);
+app.append(chartCard);
+
+function drawChart(){
+  const svg=document.getElementById('chart'); svg.innerHTML='';
+  const W=svg.clientWidth||900,H=360,m={l:46,r:14,t:16,b:28};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const P=D.price,n=P.length;
+  const lo=Math.min(...P.map(p=>p[1])),hi=Math.max(...P.map(p=>p[2]),...D.events.map(e=>e.price));
+  const ly=v=>Math.log(v),y0=ly(lo*0.9),y1=ly(hi*1.1);
+  const X=i=>m.l+(i/(n-1))*(W-m.l-m.r), Y=v=>m.t+(1-(ly(v)-y0)/(y1-y0))*(H-m.t-m.b);
+  const NS='http://www.w3.org/2000/svg', el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  // grid
+  const ticks=[];for(let p=1;p<=1e5;p*=10)[1,2,5].forEach(f=>{const v=p*f;if(v>=lo*0.9&&v<=hi*1.1)ticks.push(v)});
+  ticks.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:col('--line')});const t=el('text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:col('--mute')});t.textContent='₹'+v});
+  P.forEach((p,i)=>{if(p[0].endsWith('-01')&&+p[0].slice(0,4)%1===0){const t=el('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':11,fill:col('--mute')});t.textContent=p[0].slice(0,4)}});
+  // band
+  let band='M'+P.map((p,i)=>`${X(i)},${Y(p[2])}`).join('L')+'L'+P.slice().reverse().map((p,j)=>`${X(n-1-j)},${Y(p[1])}`).join('L')+'Z';
+  el('path',{d:band,fill:col('--line'),opacity:.7});
+  el('path',{d:'M'+P.map((p,i)=>`${X(i)},${Y(p[3])}`).join('L'),fill:'none',stroke:col('--acc'),'stroke-width':1.8});
+  // markers
+  const idx=Object.fromEntries(P.map((p,i)=>[p[0],i]));
+  D.events.forEach((e,j)=>{
+    const i=idx[e.period]; if(i==null)return;
+    const pk=e.type==='peak', c=col(pk?'--pk':'--tr'), x=X(i), y=Y(e.price);
+    el('line',{x1:x,x2:x,y1:y,y2:pk?y-14:y+14,stroke:c,'stroke-width':1.5});
+    const g=el('circle',{cx:x,cy:y,r:6,fill:c,stroke:col('--card'),'stroke-width':2,'data-j':j,style:'cursor:pointer'});
+    const t=el('text',{x:x,y:pk?y-18:y+26,'text-anchor':'middle','font-size':11,'font-weight':600,fill:c});t.textContent='₹'+fmt(e.price,e.price<100?1:0);
+    g.addEventListener('mousemove',ev=>showTip(ev,e)); g.addEventListener('mouseleave',hideTip); g.addEventListener('click',()=>select(j));
+  });
+  // current price
+  const cx=X(n-1),cy=Y(P[n-1][3]); el('circle',{cx,cy,r:3.5,fill:col('--acc')});
+}
+const tip=document.getElementById('tip');
+function showTip(ev,e){tip.style.display='block';tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px';tip.style.top=(ev.clientY+14)+'px';
+  tip.innerHTML=`<b style="color:var(${e.type==='peak'?'--pk':'--tr'})">${e.type==='peak'?'▲ Peak':'▼ Trough'} · ${e.period} · ₹${fmt(e.price,1)}</b><br>${e.title} (${e.move})<br><span style="color:var(--mute)">${e.category}</span>`}
+function hideTip(){tip.style.display='none'}
+const evBox=chartCard.querySelector('#ev');
+D.events.forEach((e,j)=>evBox.append($(`<div class="evc ${e.type}" data-j="${j}"><div class="h"><span>${e.type==='peak'?'▲':'▼'} ${e.title}</span><span class="${e.type==='peak'?'up':'dn'}">${e.move.split(' ')[0]}</span></div>
+<div class="c">${e.cause}</div><div class="m"><span class="tag">${e.period} · ₹${fmt(e.price,1)}</span><span class="tag">${e.category}</span><span class="tag">Confidence: ${e.confidence}</span></div></div>`)));
+function select(j){evBox.querySelectorAll('.evc').forEach(c=>c.classList.toggle('sel',+c.dataset.j===j));evBox.querySelector(`[data-j="${j}"]`).scrollIntoView({behavior:'smooth',block:'nearest'})}
+evBox.addEventListener('click',ev=>{const c=ev.target.closest('.evc');if(c)select(+c.dataset.j)});
+
+// Table + score
+const grid=$(`<div class="grid2"></div>`);app.append(grid);
+const qs=Q.slice(-8+0);
+let rows=[['Revenue',q=>fmt(q.sales)],['Revenue YoY',(q,i)=>{const b=Q[i-4];const v=b?pct(q.sales,b.sales):null;return `<span class="pill ${cls(v)}">${sgn(v)}</span>`}],
+['Revenue QoQ',(q,i)=>{const b=Q[i-1];const v=b?pct(q.sales,b.sales):null;return `<span class="pill ${cls(v)}">${sgn(v)}</span>`}],
+['Operating profit',q=>fmt(q.op)],['OPM %',(q,i)=>{const b=Q[i-4];const v=b?q.opm-b.opm:null;return `<span class="pill ${cls(v)}" title="vs year-ago: ${sgn(v,1,' pts')}">${fmt(q.opm,1)}%</span>`}],
+['Net profit',q=>fmt(q.pat)],['PAT YoY',(q,i)=>{const b=Q[i-4];const v=b?pct(q.pat,b.pat):null;return `<span class="pill ${cls(v)}">${b&&b.pat<=0?'n.m.':sgn(v)}</span>`}],['EPS (₹)',q=>fmt(q.eps,2)]];
+const start=Math.max(0,Q.length-8);
+let th='<tr><th>₹ cr</th>'+Q.slice(start).map((q,k)=>`<th class="${start+k===L?'latest':''}">${q.q}</th>`).join('')+'</tr>';
+let tb=rows.map(([n,f])=>`<tr><td>${n}</td>`+Q.slice(start).map((q,k)=>`<td class="${start+k===L?'latest':''}">${f(q,start+k)}</td>`).join('')+'</tr>').join('');
+const cf=D.cashflow.rows.map(r=>{const v=r.cfo/r.ebitda*100;return `<tr><td>${r.fy}</td><td>${fmt(r.cfo)}</td><td>${fmt(r.ebitda)}</td><td><span class="pill ${v>=70?'g':v>=40?'n':'r'}">${fmt(v)}%</span></td></tr>`}).join('');
+grid.append($(`<div class="card"><h2>Quarterly comparison (YoY / QoQ)</h2><div class="tscroll"><table><thead>${th}</thead><tbody>${tb}</tbody></table></div>
+<div class="sub" style="margin:8px 0 16px">Green/red = improving/deteriorating vs. the year-ago quarter. "n.m." = base quarter was a loss. Hover an OPM cell for the change in points.</div>
+<h2>Operating cash-flow conversion</h2><table><thead><tr><th>Year</th><th>CFO</th><th>EBITDA</th><th>CFO / EBITDA</th></tr></thead><tbody>${cf}</tbody></table>
+<div class="sub" style="margin-top:8px">${D.cashflow.note}</div></div>`));
+
+const pil=D.score.pillars.map(p=>{const c=p.score>=8?'var(--pk)':p.score>=5?'var(--amber)':'var(--tr)';return `<div class="pillar"><b style="font-size:13px">${p.name}</b><div class="bar"><i style="width:${p.score*10}%;background:${c}"></i></div><b style="text-align:right">${p.score}/10</b><div class="why">${p.why}</div></div>`}).join('');
+grid.append($(`<div class="card"><h2>Earnings Surprise &amp; Quality Score: <span style="color:${tier.c}">${total}/50</span></h2>
+<div class="sub" style="margin-bottom:6px">${D.score.flagNote} 30+ = high-priority PEAD candidate · 20–29 watch-list · &lt;20 low priority.</div>${pil}</div>`));
+
+// rhymes + watchlist + verification
+const g2=$(`<div class="grid2"></div>`);app.append(g2);
+g2.append($(`<div class="card"><h2>Cyclical "rhymes"</h2><ul class="clean">${D.rhymes.map(r=>`<li>${r}</li>`).join('')}</ul>
+<h2 style="margin-top:18px">Risk &amp; catalyst watch-list</h2><ul class="clean">${D.watchlist.map(w=>`<li><span class="k ${w.kind==='catalyst'?'cat':w.kind}">${w.kind}</span>${w.text}</li>`).join('')}</ul></div>`));
+const vkey='verify-'+D.meta.company+'-'+(cur.q);
+let vstate={};try{vstate=JSON.parse(localStorage.getItem(vkey)||'{}')}catch(e){}
+const vbox=$(`<div class="card verify"><h2>⚠ Source verification checklist (BSE/NSE filing PDF)</h2><div class="sub" style="margin-bottom:8px">Tick each line only after matching it against the official results PDF on nseindia.com / bseindia.com. Third-party aggregators can lag, restate or mis-tag consolidated and standalone figures.</div>
+${D.verification.map((v,i)=>`<label><input type="checkbox" data-i="${i}" ${vstate[i]?'checked':''}><span>${v.item}<br><span class="w">${v.where}</span></span></label>`).join('')}
+<div class="sub" id="vcount" style="margin-top:8px"></div></div>`);
+g2.append(vbox);
+const upd=()=>{const n=vbox.querySelectorAll('input:checked').length;vbox.querySelector('#vcount').textContent=`${n}/${D.verification.length} verified`};
+vbox.addEventListener('change',e=>{if(e.target.dataset.i!=null){vstate[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(vkey,JSON.stringify(vstate))}catch(_){}upd()}});upd();
+
+app.append($(`<footer><b>Sources:</b> ${D.meta.sources.join(' · ')}.<br>
+<b>Method:</b> peaks and troughs come from a 30% zig-zag filter on monthly prices. Causes are labelled by confidence (High = confirmed by filing or contemporaneous coverage; Medium = consistent with the financials and sector history but not tied to a single dated announcement). The score is a rule-based 5×10 rubric.<br>
+<b>Disclaimer:</b> structured research screening only. This is not investment advice or a buy/sell/hold recommendation. Verify every figure against the exchange filing before relying on it.</footer>`));
+
+drawChart(); addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(drawChart,150)});
+</script>
+</body>
+</html>
